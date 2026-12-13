@@ -56,6 +56,8 @@
 }
 
 html {
+  /* keeps the layout from shifting sideways when scrolling is locked (intro, menu) */
+  scrollbar-gutter: stable;
   background: var(--color-black);
   color: var(--color-white);
   -webkit-font-smoothing: antialiased;
@@ -216,7 +218,8 @@ img {
 
 /* Invisible hit-area extension for compact text links (WCAG 2.5.8 / thumb-friendly)
    without changing the visual typography or layout */
-.hit {
+/* only establish a containing block when the element is not positioned already */
+.hit:not(.absolute):not(.fixed):not(.sticky) {
   position: relative;
 }
 .hit::after {
@@ -389,7 +392,7 @@ html.intro-pending body::after {
   inset: 0;
   background: #000;
   z-index: 119;
-  animation: intro-failsafe 0.4s 3.5s forwards;
+  animation: intro-failsafe 0.4s 5s forwards;
 }
 @keyframes intro-failsafe {
   to {
