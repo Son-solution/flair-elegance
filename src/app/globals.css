@@ -1,0 +1,544 @@
+@import "tailwindcss";
+
+/* ───────────────────────── Silber & Schatten · Design tokens ───────────────────────── */
+@theme {
+  --color-black: #0a0a0a;
+  --color-ink: #000000;
+  --color-charcoal-900: #141414;
+  --color-charcoal-800: #1b1b1b;
+  --color-charcoal-700: #232323;
+  /* secondary greys lifted for WCAG AA on black (500 ≈ 5:1, 400 ≈ 6.8:1) */
+  --color-grey-500: #808080;
+  --color-grey-400: #969696;
+  --color-grey-300: #ababab;
+  --color-silver: #c8c8c8;
+  --color-silver-light: #e6e6e6;
+  --color-white: #fafafa;
+
+  --font-display: var(--font-bodoni), "Bodoni Moda", "Didot", Georgia, serif;
+  --font-sans: var(--font-jost), "Jost", "Helvetica Neue", Arial, sans-serif;
+  --font-hand: var(--font-gochi), "Gochi Hand", "Segoe Print", cursive;
+
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-razor: cubic-bezier(0.87, 0, 0.13, 1);
+
+  --radius-none: 0;
+}
+
+:root {
+  --silver-gradient: linear-gradient(
+    115deg,
+    #7a7a7a 0%,
+    #e9e9e9 22%,
+    #8c8c8c 40%,
+    #f5f5f5 58%,
+    #6e6e6e 78%,
+    #d4d4d4 100%
+  );
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  /*
+   * Section rhythm: vertical space that separates major sections.
+   * ≈ 56px mobile · 66–75 tablet · 90–100 laptop · 100–125 desktop ·
+   * ~160 at 2K · ~200 at 4K (rem grows on very large screens, see below).
+   * Every content section carries it top and bottom, so two neighbours sit
+   * one clear "breath" apart; full-bleed media sections rely on their
+   * neighbour's padding, so the photo never runs into the previous content.
+   */
+  --section-space: clamp(3.5rem, 1.75rem + 5vw, 9.5rem);
+  --header-h: 84px;
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    border-radius: 0;
+  }
+}
+
+html {
+  background: var(--color-black);
+  color: var(--color-white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-weight: 350;
+  background: var(--color-black);
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-silver);
+  color: var(--color-black);
+}
+
+:focus-visible {
+  outline: 1px solid var(--color-silver);
+  outline-offset: 4px;
+}
+
+img {
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* ───────────────────────── Typography utilities ───────────────────────── */
+@utility font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  font-feature-settings: "liga", "dlig";
+}
+
+@utility label {
+  font-family: var(--font-sans);
+  font-size: clamp(0.7rem, 0.66rem + 0.12vw, 0.76rem);
+  line-height: 1.35;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-weight: 400;
+  /* uppercase tracking labels never hyphenate */
+  hyphens: manual;
+  -webkit-hyphens: manual;
+}
+
+@utility text-silver-shine {
+  background-image: var(--silver-gradient);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: silver-shift 14s linear infinite;
+}
+
+@utility hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-silver) 20%, var(--color-silver) 80%, transparent);
+}
+
+@utility container-x {
+  padding-inline: var(--gutter);
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/*
+ * Display scale. Width-driven with a height cap (svh) so large headings stay
+ * editorial without swallowing short/wide viewports; minimums are set so the
+ * longest single words still fit a 320px screen.
+ */
+.display-hero {
+  font-size: clamp(3.4rem, min(19vw, 27svh), 17rem);
+  line-height: 0.86;
+}
+.display-xxl {
+  font-size: clamp(3.4rem, min(14vw, 28svh), 15rem);
+  line-height: 0.86;
+}
+.display-xl {
+  font-size: clamp(2.6rem, min(7.4vw, 15svh), 7.75rem);
+  line-height: 0.96;
+}
+.display-l {
+  font-size: clamp(2.1rem, 4.4vw, 4.4rem);
+  line-height: 1.04;
+}
+.display-m {
+  font-size: clamp(1.6rem, 1.1rem + 1.5vw, 2.5rem);
+  line-height: 1.15;
+}
+.lead {
+  font-size: clamp(1.06rem, 0.98rem + 0.4vw, 1.32rem);
+  line-height: 1.65;
+  font-weight: 300;
+}
+
+/* Headings: balanced lines, never hyphenated; body copy: proper German hyphenation
+   with long minimum fragments (no ugly 2-letter splits) */
+@layer base {
+  h1,
+  h2,
+  h3,
+  .display-hero,
+  .display-xxl,
+  .display-xl,
+  .display-l,
+  .display-m {
+    text-wrap: balance;
+    hyphens: manual;
+    -webkit-hyphens: manual;
+    overflow-wrap: normal;
+  }
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+  @media (max-width: 640px) {
+    p,
+    li,
+    dd {
+      hyphens: auto;
+      -webkit-hyphens: auto;
+      hyphenate-limit-chars: 10 4 4;
+    }
+  }
+}
+
+/* Street name as headline: sized so "Heinrich-Zille-Straße" always stays on one
+   line (never split at its hyphens), house number may drop to the next line */
+.display-address {
+  font-size: clamp(1.7rem, 8.4vw, 4.2rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+@media (min-width: 1024px) {
+  .display-address {
+    font-size: min(4.5vw, 6rem);
+  }
+}
+
+/* Invisible hit-area extension for compact text links (WCAG 2.5.8 / thumb-friendly)
+   without changing the visual typography or layout */
+.hit {
+  position: relative;
+}
+.hit::after {
+  content: "";
+  position: absolute;
+  inset: -12px -8px;
+}
+
+/* Very large desktop displays at 100 % OS scaling: scale the rem-based system up
+   so header, labels and type keep their proportions instead of looking tiny */
+@media (min-width: 2400px) {
+  html {
+    font-size: 112.5%;
+  }
+}
+@media (min-width: 3200px) {
+  html {
+    font-size: 131.25%;
+  }
+}
+
+/* section rhythm utilities (see --section-space) */
+@utility section-y {
+  padding-block: var(--section-space);
+}
+@utility section-t {
+  padding-top: var(--section-space);
+}
+@utility section-b {
+  padding-bottom: var(--section-space);
+}
+
+/* keep street names, phone numbers and prices on one line */
+.nobr {
+  white-space: nowrap;
+}
+
+/* Herren type voice: uppercase, tight, engineered */
+.voice-herren {
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: -0.035em;
+  font-weight: 500;
+}
+
+/* ───────────────────────── Ambient layers ───────────────────────── */
+@keyframes silver-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 300% 50%;
+  }
+}
+
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-5%, -10%); }
+  20% { transform: translate(-15%, 5%); }
+  30% { transform: translate(7%, -25%); }
+  40% { transform: translate(-5%, 25%); }
+  50% { transform: translate(-15%, 10%); }
+  60% { transform: translate(15%, 0%); }
+  70% { transform: translate(0%, 15%); }
+  80% { transform: translate(3%, 35%); }
+  90% { transform: translate(-10%, 10%); }
+}
+
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  z-index: 90;
+  opacity: 0.075;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1.1s steps(8) infinite;
+}
+
+@keyframes sweep {
+  0% { transform: translateX(-120%) skewX(-18deg); }
+  100% { transform: translateX(220%) skewX(-18deg); }
+}
+
+/* Slow silver light reflection that crosses an element */
+.light-sweep {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.light-sweep::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, 0.06) 35%, rgba(255, 255, 255, 0.22) 50%, rgba(255, 255, 255, 0.06) 65%, transparent 100%);
+  mix-blend-mode: screen;
+  animation: sweep 9s var(--ease-silk) infinite;
+  animation-delay: var(--sweep-delay, 0s);
+  pointer-events: none;
+}
+
+@keyframes drift {
+  0% { transform: scale(1.06) translate3d(0, 0, 0); }
+  50% { transform: scale(1.14) translate3d(-1.5%, -1%, 0); }
+  100% { transform: scale(1.06) translate3d(0, 0, 0); }
+}
+.drift {
+  animation: drift 32s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.85; }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(230, 230, 230, 0.6); }
+  50% { box-shadow: 0 0 0 8px rgba(230, 230, 230, 0); }
+}
+
+/* Marquee (CSS-driven base speed; GSAP modulates direction/speed) */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+/* Cursor */
+.has-custom-cursor,
+.has-custom-cursor a,
+.has-custom-cursor button {
+  cursor: none;
+}
+
+/* Scrollbar */
+@media (pointer: fine) {
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-black);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #3a3a3a;
+  }
+}
+
+/* Reduced motion: stop all ambient loops */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .grain {
+    animation: none;
+  }
+}
+
+/* Intro boot cover: avoids a flash of content before the intro mounts */
+html.intro-pending body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: #000;
+  z-index: 119;
+  animation: intro-failsafe 0.4s 3.5s forwards;
+}
+@keyframes intro-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* ───────────────────────── Home hero · synchronised scenes ─────────────────────────
+   Both layers (background + portrait frame) read the same scene state.
+   active → masked crossfade in; prev → stays underneath, drifting out;
+   idle   → hidden but mounted (already decoded, so no flicker on return). */
+.hh-scene,
+.hh-shot {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+}
+.hh-scene[data-state="active"],
+.hh-shot[data-state="active"] {
+  opacity: 1;
+  visibility: visible;
+  z-index: 2;
+}
+.hh-scene[data-state="prev"],
+.hh-shot[data-state="prev"] {
+  opacity: 1;
+  visibility: visible;
+  z-index: 1;
+}
+.hh[data-cycled="true"] .hh-scene[data-state="active"] {
+  animation: hh-scene-in 2.6s var(--ease-silk) both;
+}
+.hh[data-cycled="true"] .hh-scene[data-state="prev"] {
+  animation: hh-scene-out 2.6s var(--ease-silk) both;
+}
+.hh[data-cycled="true"] .hh-shot[data-state="active"] {
+  animation: hh-shot-in 1.5s var(--ease-razor) both;
+}
+.hh[data-cycled="true"] .hh-shot[data-state="prev"] {
+  animation: hh-shot-out 1.5s var(--ease-razor) both;
+}
+@keyframes hh-scene-in {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 0 0 42%);
+    transform: scale(1.09) translate3d(1.5%, 0, 0);
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+@keyframes hh-scene-out {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.04) translate3d(-2.5%, 0, 0);
+  }
+}
+/* outgoing scene sinks into shadow via a compositor-only overlay (no filter repaint) */
+.hh-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+}
+.hh[data-cycled="true"] .hh-scene[data-state="prev"]::after {
+  animation: hh-sink 2.6s var(--ease-silk) both;
+}
+@keyframes hh-sink {
+  to {
+    opacity: 0.55;
+  }
+}
+.hh-scene[data-state="active"],
+.hh-scene[data-state="prev"] {
+  will-change: transform, opacity, clip-path;
+}
+@keyframes hh-shot-in {
+  0% {
+    clip-path: inset(0 0 0 100%);
+    transform: scale(1.2);
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+    transform: scale(1);
+  }
+}
+@keyframes hh-shot-out {
+  100% {
+    opacity: 0.4;
+  }
+}
+/* continuous slow zoom per photograph; the same animation name on active and
+   prev keeps it running (no snap) while a scene hands over */
+.hh-scene[data-state="active"] .hh-kb,
+.hh-scene[data-state="prev"] .hh-kb {
+  animation: hh-kenburns 16s linear both;
+}
+@keyframes hh-kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+/* studio portraits on pure black: move the subject right on wide screens so
+   the headline keeps clean negative space; the left edge melts into black */
+@media (min-width: 768px) and (min-aspect-ratio: 5/4) {
+  .hh-shift {
+    left: 26%;
+    /* lift the face above the "Elegance" line: forehead to mouth sit in the open band */
+    top: -16%;
+    bottom: 6%;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 22%);
+  }
+}
+.hh-progress {
+  transform: scaleX(0);
+  animation: hh-progress linear forwards;
+}
+@keyframes hh-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+.hh[data-paused="true"] .hh-progress,
+.hh[data-paused="true"] .hh-kb,
+.hh[data-paused="true"] .drift {
+  animation-play-state: paused !important;
+}
+
+@keyframes scroll-cue {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(200%); }
+}
+
+@keyframes razor-scan {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(100vh); }
+}
