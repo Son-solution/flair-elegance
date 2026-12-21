@@ -2,11 +2,11 @@
 
 /* ───────────────────────── Silber & Schatten · Design tokens ───────────────────────── */
 @theme {
-  --color-black: #0a0a0a;
+  --color-black: #000000;
   --color-ink: #000000;
-  --color-charcoal-900: #141414;
-  --color-charcoal-800: #1b1b1b;
-  --color-charcoal-700: #232323;
+  --color-charcoal-900: #0a0a0a;
+  --color-charcoal-800: #121212;
+  --color-charcoal-700: #1a1a1a;
   /* secondary greys lifted for WCAG AA on black (500 ≈ 5:1, 400 ≈ 6.8:1) */
   --color-grey-500: #808080;
   --color-grey-400: #969696;
