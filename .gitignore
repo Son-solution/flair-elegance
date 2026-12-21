@@ -40,3 +40,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# client photography: raw originals never enter the repository; review copies
+# (unverified before/after, unclear images) stay local until approved
+/client-assets/
+../client-assets/
+/public/images/salon/_review/

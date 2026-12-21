@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { gsap, useGSAP, DESKTOP, MOTION_OK } from "@/lib/gsap";
-import { images, type ImageKey } from "@/lib/images";
+import { images, toneClass, type ImageKey } from "@/lib/images";
 
 export type IndexRow = {
   name: string;
@@ -24,6 +24,22 @@ export function ServiceIndex({ rows }: { rows: IndexRow[] }) {
   const root = useRef<HTMLElement>(null);
   const float = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<number | null>(null);
+
+  // Touch devices: the row crossing the middle of the screen becomes active —
+  // same name movement as on hover, plus a quiet photograph behind the row.
+  useEffect(() => {
+    if (!window.matchMedia("(hover: none)").matches) return;
+    const rowsEl = root.current?.querySelectorAll<HTMLElement>(".si-row");
+    if (!rowsEl?.length) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.i));
+      },
+      { rootMargin: "-44% 0px -44% 0px" },
+    );
+    rowsEl.forEach((r) => io.observe(r));
+    return () => io.disconnect();
+  }, []);
 
   useGSAP(
     () => {
@@ -66,22 +82,32 @@ export function ServiceIndex({ rows }: { rows: IndexRow[] }) {
           Was wir für Sie <em>gestalten</em>
         </h2>
         <p className="max-w-xs text-sm leading-relaxed text-grey-300">
-          Alle Preise sind Ab-Preise laut aktueller Preisliste. Der Endpreis richtet sich nach Haarlänge und Aufwand.
+          Vom Schnitt über Farbe und Balayage bis zum besonderen Anlass. Alle Preise sind Ab-Preise laut aktueller Preisliste – der Endpreis richtet sich nach Haarlänge und Aufwand.
         </p>
       </div>
 
       <ul className="relative z-10 border-t border-white/15">
         {rows.map((row, i) => (
-          <li key={row.name} className="si-row border-b border-white/15">
+          <li key={row.name} className="si-row border-b border-white/15" data-i={i}>
             <Link
               href={row.href}
-              className="group container-x grid grid-cols-12 items-baseline gap-4 py-7 md:py-9"
+              data-active={active === i}
+              className="group relative isolate container-x grid grid-cols-12 items-baseline gap-4 overflow-hidden py-7 md:py-9"
               onPointerEnter={() => setActive(i)}
               onFocus={() => setActive(i)}
               data-cursor="Preise"
             >
+              {/* touch: photograph wipes in behind the active row */}
+              <span
+                aria-hidden
+                className="pointer-events-none absolute inset-0 -z-10 transition-[clip-path,opacity] duration-1000 ease-[var(--ease-silk)] lg:hidden"
+                style={{ clipPath: active === i ? "inset(0 0 0 0)" : "inset(0 0 0 100%)", opacity: active === i ? 1 : 0 }}
+              >
+                <Image src={images[row.image].src} alt="" fill sizes="100vw" className={`object-cover object-[50%_30%] opacity-[0.55] ${toneClass(images[row.image], "natural")}`} />
+                <span className="absolute inset-0 bg-gradient-to-r from-black via-black/60 to-black/5" />
+              </span>
               <span className="label col-span-2 text-grey-400 tabular md:col-span-1">{String(i + 1).padStart(2, "0")}</span>
-              <span className="font-display col-span-10 text-[clamp(2.4rem,6.5vw,6.5rem)] leading-none text-silver-light/80 transition-all duration-700 ease-[var(--ease-silk)] group-hover:translate-x-6 group-hover:italic group-hover:text-white md:col-span-6">
+              <span className="font-display col-span-10 text-[clamp(2.4rem,6.5vw,6.5rem)] leading-none text-silver-light/80 transition-all duration-700 ease-[var(--ease-silk)] group-hover:translate-x-6 group-hover:italic group-hover:text-white group-data-[active=true]:translate-x-3 group-data-[active=true]:italic group-data-[active=true]:text-white md:col-span-6">
                 {row.name}
               </span>
               <span className="col-span-6 col-start-3 text-sm text-grey-300 md:col-span-3 md:col-start-auto">{row.note}</span>
@@ -106,7 +132,7 @@ export function ServiceIndex({ rows }: { rows: IndexRow[] }) {
             className="absolute inset-0 transition-[clip-path] duration-700 ease-[var(--ease-razor)]"
             style={{ clipPath: active === i ? "inset(0 0 0 0)" : "inset(100% 0 0 0)" }}
           >
-            <Image src={images[row.image].src} alt="" fill sizes="260px" className="object-cover grayscale" />
+            <Image src={images[row.image].src} alt="" fill sizes="260px" className={`object-cover ${toneClass(images[row.image], "natural")}`} />
           </div>
         ))}
       </div>

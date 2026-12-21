@@ -5,17 +5,18 @@ import { Stagger } from "@/components/motion/Kinetic";
 import { OpenStatus } from "@/components/layout/OpenStatus";
 import { hoursSummary, site } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
+import { images } from "@/lib/images";
 
 export const metadata = pageMeta(
   "Kontakt & Anfahrt",
-  "Hair Salon – Flair and Elegance, Heinrich-Zille-Straße 25, 65201 Wiesbaden-Schierstein. Telefon 0611 25402. Öffnungszeiten Di–Fr 9–18 Uhr, Sa 9–14 Uhr.",
+  "Friseursalon in Wiesbaden-Schierstein: Heinrich-Zille-Straße 25, Telefon 0611 25402. Geöffnet Di–Fr 9–18 Uhr und Sa 9–14 Uhr – Termin, Route und Anfahrt.",
   "/kontakt",
 );
 
 export default function Page() {
   return (
     <>
-      <PageHero eyebrow="Kontakt & Anfahrt" title="Besuchen Sie uns">
+      <PageHero eyebrow="Kontakt & Anfahrt" title="Besuchen Sie uns" image={images["salon-aussen"]}>
         <OpenStatus className="label text-white" />
       </PageHero>
       <section className="bg-black section-b" aria-label="Kontaktdaten">
@@ -32,10 +33,12 @@ export default function Page() {
             <div>
               <p className="label mb-4 text-grey-300">Telefon</p>
               <a href={site.phone.href} className="font-display display-m text-white hover:italic">{site.phone.display}</a>
+              <p className="mt-3 max-w-xs text-sm leading-relaxed text-grey-300">Am schnellsten vereinbaren Sie Ihren Termin telefonisch während der Öffnungszeiten.</p>
             </div>
             <div>
               <p className="label mb-4 text-grey-300">E-Mail</p>
               <a href={`mailto:${site.email}`} className="text-lg text-white underline-offset-4 hover:underline">{site.email}</a>
+              <p className="mt-3 max-w-xs text-sm leading-relaxed text-grey-300">Für Fragen ohne Eile – wir melden uns so bald wie möglich.</p>
             </div>
             <div>
               <p className="label mb-4 text-grey-300">Öffnungszeiten</p>
@@ -49,7 +52,8 @@ export default function Page() {
               </dl>
             </div>
             <div className="flex flex-wrap gap-4">
-              <MagneticButton href={site.google.mapsUrl} external variant="solid">Route planen</MagneticButton>
+              <MagneticButton href={site.phone.href} external variant="solid">Jetzt anrufen</MagneticButton>
+              <MagneticButton href={site.google.mapsUrl} external>Route planen</MagneticButton>
               <MagneticButton href={site.social.instagram} external>Instagram</MagneticButton>
               <MagneticButton href={site.social.facebook} external>Facebook</MagneticButton>
             </div>

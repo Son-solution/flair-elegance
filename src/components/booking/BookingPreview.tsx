@@ -49,6 +49,19 @@ export function BookingPreview({ services, initialAudience }: { services: Bookin
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [done, setDone] = useState(false);
 
+  // deep link from a service ("Termin anfragen"): ?leistung=<id> preselects it (preview only, nothing is sent)
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get("leistung");
+    const svc = id ? services.find((s) => s.id === id) : undefined;
+    if (!svc) return;
+    const aud = initialAudience ?? svc.audiences[0];
+    if (!svc.audiences.includes(aud)) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time read of the URL on the client
+    setAudience(aud);
+    setSelected([svc.id]);
+    setStep(1);
+  }, [services, initialAudience]);
+
   const [days, setDays] = useState<Date[]>([]);
   // eslint-disable-next-line react-hooks/set-state-in-effect -- dates depend on the visitor's "today"
   useEffect(() => setDays(nextDays(28)), []);

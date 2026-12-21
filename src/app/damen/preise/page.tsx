@@ -8,7 +8,7 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta(
   "Damen – Preise",
-  "Preisliste Damen: Waschen, Schneiden, Föhnen ab 50 €, Farbe, Balayage, Beauty und Kinderhaarschnitt bei Flair and Elegance Wiesbaden.",
+  "Preise Damen in Wiesbaden-Schierstein: Waschen, Schneiden, Föhnen ab 50 €, Ansatzfarbe inkl. Kur ab 41 €, Balayage ab 200 € – alle Preise als Ab-Preise.",
   "/damen/preise",
 );
 

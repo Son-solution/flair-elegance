@@ -9,7 +9,7 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta(
   "Über uns",
-  "Ein neuer Anfang – mit Herz und Stil. Der Friseursalon in der Heinrich-Zille-Straße 25 in Wiesbaden-Schierstein hat neue Inhaberinnen.",
+  "Zwei Inhaberinnen, ein gemeinsames Ziel: der Friseursalon in der Heinrich-Zille-Straße 25 in Wiesbaden-Schierstein – mit Leidenschaft, Erfahrung und ehrlicher Beratung.",
   "/ueber-uns",
 );
 
@@ -20,7 +20,7 @@ export default function Page() {
         eyebrow="Über uns"
         title="Ein neuer Anfang"
         intro={<>Manchmal beginnt etwas Großes mit einem Wechsel. Der Friseursalon in der Heinrich-Zille-Straße 25 hat neue Inhaberinnen.</>}
-        image={images["salon-raum"]}
+        image={images["salon-empfang"]}
       >
         <p className="font-hand text-4xl text-silver" style={{ transform: "rotate(-3deg)" }}>mit Herz und Stil</p>
       </PageHero>
@@ -46,13 +46,23 @@ export default function Page() {
             <p className="mt-12 text-grey-300">Entdecken Sie den neuen Spirit – wir freuen uns auf Sie.</p>
           </div>
         </div>
+        {/* the two owners — real photographs, natural colours, no names until confirmed */}
+        <div className="container-x relative mt-16 grid gap-8 md:mt-24 md:grid-cols-12">
+          <div className="md:col-span-4 md:col-start-2">
+            <MaskImage image={images["inhaberin-2"]} tone="natural" reveal="curve" className="float-slow aspect-[3/4] w-full" sizes="(min-width: 768px) 34vw, 100vw" />
+          </div>
+          <div className="md:col-span-5 md:col-start-7 md:mt-32">
+            <MaskImage image={images["inhaberin-1"]} tone="natural" reveal="iris" className="float-slow aspect-[633/542] w-full max-w-[560px] [--float-r:0.4deg] [animation-delay:-5s]" sizes="(min-width: 768px) 36vw, 100vw" />
+            <p className="label mt-5 text-grey-300">Im Salon · Heinrich-Zille-Straße 25</p>
+          </div>
+        </div>
       </section>
 
       <Values />
 
       <section className="bg-black section-y" aria-label="Der Salon">
         <div className="container-x grid items-center gap-12 md:grid-cols-12">
-          <MaskImage image={images["salon-waschplatz"]} reveal="curtain" className="aspect-[16/10] md:col-span-7" sizes="(min-width: 768px) 58vw, 100vw" />
+          <MaskImage image={images["salon-plaetze"]} tone="natural" reveal="curtain" className="aspect-[16/10] md:col-span-7" sizes="(min-width: 768px) 58vw, 100vw" />
           <div className="md:col-span-5 md:col-start-8 lg:col-span-4 lg:col-start-9">
             <p className="label mb-6 text-grey-300">Der Salon</p>
             <p className="font-display display-m text-white"><span className="nobr">Heinrich-Zille-Straße</span> 25, mitten in Schierstein.</p>

@@ -103,7 +103,8 @@ export function Header() {
           </Link>
 
           <div className="flex items-center gap-5 sm:gap-6 md:gap-10">
-            <span className="hidden lg:block">
+            {/* xl+: at 1024 px the live status text did not fit beside the links and pushed the header (cold-load CLS) */}
+            <span className="hidden whitespace-nowrap xl:block">
               <OpenStatus className="label text-white" />
             </span>
             <Link href="/termin-buchen" className="hit label group relative block text-white">

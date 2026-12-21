@@ -7,7 +7,7 @@ import { HorizontalGallery } from "@/components/sections/HorizontalGallery";
 import { Visit } from "@/components/sections/home/Visit";
 import { BookingCta } from "@/components/sections/BookingCta";
 import { Marquee } from "@/components/motion/Marquee";
-import { KineticText } from "@/components/motion/Kinetic";
+import { KineticText, Stagger } from "@/components/motion/Kinetic";
 import { MaskImage } from "@/components/motion/MaskImage";
 import { MagneticButton } from "@/components/motion/Button";
 import { formatPrice, getServiceGroups } from "@/lib/repository";
@@ -19,9 +19,9 @@ export const metadata: Metadata = {
 };
 
 const indexMeta: Record<string, { href: string; image: ImageKey; note: string }> = {
-  damen: { href: "/damen/preise", image: "damen-portrait-3", note: "Waschen, Schneiden, Föhnen, Neuschnitt" },
-  herren: { href: "/herren/preise", image: "herren-portrait-2", note: "Waschen, Schneiden, Föhnen" },
-  farbe: { href: "/damen/preise#farbe", image: "salon-schnitt-2", note: "Ansatz, Komplettfarbe, Strähnen, Balayage, Glossing" },
+  damen: { href: "/damen/preise", image: "m-foehnfrisur", note: "Waschen, Schneiden, Föhnen, Neuschnitt" },
+  herren: { href: "/herren/preise", image: "m-herren-locken", note: "Waschen, Schneiden, Föhnen" },
+  farbe: { href: "/damen/preise#farbe", image: "m-balayage-blond", note: "Ansatz, Komplettfarbe, Strähnen, Balayage, Glossing" },
   beauty: { href: "/damen/preise#beauty", image: "damen-detail", note: "Steckfrisur, Make-up, Augenbrauen, Wimpern" },
   kinder: { href: "/damen/preise#kinder", image: "salon-stuhl", note: "Haarschnitt für Kinder" },
 };
@@ -64,13 +64,13 @@ export default async function Home() {
           </>
         }
         items={[
-          { key: "damen-portrait-4", caption: "Damen" },
-          { key: "herren-portrait-3", caption: "Herren" },
-          { key: "salon-raum", caption: "Salon" },
-          { key: "damen-locken", caption: "Locken" },
+          { key: "m-balayage-brunette", caption: "Damen" },
+          { key: "m-herren-locken", caption: "Herren" },
+          { key: "salon-plaetze", caption: "Salon" },
+          { key: "pflege-locken-2", caption: "Locken" },
           { key: "herren-werkzeug", caption: "Handwerk" },
-          { key: "damen-portrait-5", caption: "Farbe" },
-          { key: "salon-waschplatz", caption: "Pflege" },
+          { key: "m-kupfer", caption: "Farbe" },
+          { key: "pflege-waschen", caption: "Pflege" },
         ]}
       />
 
@@ -88,12 +88,25 @@ export default async function Home() {
             <p className="lead mt-10 max-w-lg text-grey-300">
               Ein gemeinsames Ziel: ein Salon, in dem sich jeder willkommen, gesehen und schön fühlt.
             </p>
+            {/* why Flair and Elegance — verified strengths only */}
+            <Stagger as="ul" className="mt-10 max-w-lg border-t border-white/15" y={20}>
+              {[
+                ["Ehrliche Beratung", "Vor jedem Schnitt und jeder Farbe nehmen wir uns Zeit für Ihr Haar und Ihren Wunsch."],
+                ["Damen, Herren und Kinder", "Ein Salon für die ganze Familie – mitten in Schierstein."],
+                ["Transparente Preise", "Alle Leistungen mit klaren Ab-Preisen; Ansatz- und Komplettfarbe inklusive Kur."],
+              ].map(([t, d]) => (
+                <li key={t} className="grid gap-1 border-b border-white/15 py-5 sm:grid-cols-[13rem_1fr] sm:gap-6">
+                  <span className="label pt-1 text-white">{t}</span>
+                  <span className="text-sm leading-relaxed text-grey-300">{d}</span>
+                </li>
+              ))}
+            </Stagger>
             <div className="mt-12">
               <MagneticButton href="/ueber-uns">Unsere Geschichte</MagneticButton>
             </div>
           </div>
           <div className="relative md:col-span-5 md:col-start-8">
-            <MaskImage image={images["salon-licht"]} reveal="curve" className="aspect-[4/5] w-full" />
+            <MaskImage image={images["inhaberin-2"]} tone="natural" reveal="curve" className="float-slow aspect-[4/5] w-full [--float-r:-0.4deg]" sizes="(min-width: 768px) 40vw, 100vw" />
             <svg aria-hidden viewBox="0 0 200 400" className="pointer-events-none absolute -left-[20%] top-[-10%] h-[120%] w-auto opacity-60">
               <path d="M180 0 C 40 80, 160 160, 60 240 S 120 360, 20 400" fill="none" stroke="#c8c8c8" strokeWidth="0.8">
                 <animate attributeName="stroke-dasharray" values="0 900;900 0" dur="6s" repeatCount="indefinite" />

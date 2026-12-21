@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { images, type ImageKey } from "@/lib/images";
+import { images, isClientImage, toneClass, type ImageKey } from "@/lib/images";
 import { PlaceholderTag } from "@/components/motion/MaskImage";
 
 export type WorldLink = { href: string; label: string; text: string; image: ImageKey };
@@ -17,13 +17,27 @@ export type WorldLink = { href: string; label: string; text: string; image: Imag
 export function WorldIndex({ links, audience }: { links: WorldLink[]; audience: "damen" | "herren" }) {
   const [active, setActive] = useState(0);
   const damen = audience === "damen";
+  const list = useRef<HTMLUListElement>(null);
+
+  // touch: the entry crossing the middle of the screen is the active one
+  useEffect(() => {
+    if (!window.matchMedia("(hover: none)").matches || !list.current) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.i));
+      },
+      { rootMargin: "-42% 0px -42% 0px" },
+    );
+    list.current.querySelectorAll("li").forEach((li) => io.observe(li));
+    return () => io.disconnect();
+  }, []);
 
   return (
     <section className={`${damen ? "bg-black" : "bg-charcoal-900"} section-y`} aria-label="Bereiche" data-cursor-variant={audience}>
       <div className="container-x grid items-start gap-14 lg:grid-cols-12">
-        <ul className="lg:col-span-7">
+        <ul ref={list} className="lg:col-span-7">
           {links.map((l, i) => (
-            <li key={l.href} className={damen ? "" : "border-b border-white/15 first:border-t"}>
+            <li key={l.href} data-i={i} className={damen ? "" : "border-b border-white/15 first:border-t"}>
               <Link
                 href={l.href}
                 onPointerEnter={() => setActive(i)}
@@ -59,10 +73,10 @@ export function WorldIndex({ links, audience }: { links: WorldLink[]; audience: 
                 exit={damen ? { opacity: 0 } : { opacity: 0.6 }}
                 transition={{ duration: damen ? 1.2 : 0.7, ease: damen ? [0.22, 1, 0.36, 1] : [0.87, 0, 0.13, 1] }}
               >
-                <Image src={images[links[active].image].src} alt="" fill sizes="33vw" className="object-cover grayscale" />
+                <Image src={images[links[active].image].src} alt="" fill sizes="33vw" className={`object-cover ${toneClass(images[links[active].image], "natural")}`} />
               </motion.div>
             </AnimatePresence>
-            <PlaceholderTag />
+            {!isClientImage(images[links[active].image]) && <PlaceholderTag />}
           </div>
         </div>
       </div>

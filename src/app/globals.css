@@ -252,6 +252,67 @@ img {
   padding-bottom: var(--section-space);
 }
 
+/* Selective colour: photographs that fade from monochrome into their natural
+   colours once they enter the viewport (see ToneReveal). Filter only, no layout. */
+.tone-reveal {
+  filter: grayscale(1) contrast(1.04);
+  /* keeps hover/zoom transforms of the same element smooth as well */
+  transition:
+    filter 2.2s var(--ease-silk) 0.1s,
+    transform 1.4s var(--ease-silk);
+}
+.tone-reveal[data-tone-in] {
+  filter: grayscale(0) contrast(1);
+}
+/* composite the colour fade on the GPU while it runs (released afterwards) */
+.tone-reveal[data-tone-in]:not([data-tone-done]) {
+  will-change: filter;
+}
+
+/* touch alternative to gallery hover: tile in the reading zone */
+.mg-item.is-in .mg-img {
+  transform: scale(1.06);
+}
+.mg-item.is-in .mg-tag {
+  opacity: 1;
+}
+
+/* touch alternative to the price-list preview: curved reveal beside the heading */
+.pl-thumb {
+  clip-path: ellipse(0% 0% at 50% 100%);
+  transition: clip-path 1.4s var(--ease-silk);
+}
+.pl-group.is-in .pl-thumb {
+  clip-path: ellipse(120% 120% at 50% 100%);
+}
+@media (prefers-reduced-motion: reduce), (hover: hover) {
+  .pl-thumb {
+    clip-path: none;
+  }
+}
+
+/* Motion governor: ambient loops pause off-screen and while the tab is hidden */
+.drift[data-off],
+.float-slow[data-off],
+.light-sweep[data-off]::after {
+  animation-play-state: paused;
+}
+html.tab-hidden *,
+html.tab-hidden *::before,
+html.tab-hidden *::after {
+  animation-play-state: paused !important;
+}
+
+/* gentle continuous float for selected editorial images (transform only) */
+@keyframes float-slow {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--float-r, 0deg)); }
+  50% { transform: translate3d(0, -1.6%, 0) rotate(calc(var(--float-r, 0deg) * -1)); }
+}
+.float-slow {
+  animation: float-slow 11s ease-in-out infinite;
+  will-change: transform;
+}
+
 /* keep street names, phone numbers and prices on one line */
 .nobr {
   white-space: nowrap;

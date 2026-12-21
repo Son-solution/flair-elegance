@@ -28,6 +28,10 @@ export function localBusinessJsonLd() {
     name: site.name,
     url: site.url,
     telephone: "+49 611 25402",
+    email: site.email,
+    hasMap: site.google.mapsUrl,
+    areaServed: { "@type": "City", name: "Wiesbaden" },
+    description: "Friseursalon in Wiesbaden-Schierstein für Damen, Herren und Kinder: Schnitt, Farbe, Balayage, Styling, Pflege und Beauty.",
     image: `${site.url}/brand/logo-original-source.png`,
     logo: `${site.url}/brand/logo-original-source.png`,
     address: {

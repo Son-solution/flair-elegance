@@ -3,11 +3,11 @@
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap";
-import { images, type ImageKey } from "@/lib/images";
+import { gsap, ScrollTrigger, useGSAP, MOTION_OK } from "@/lib/gsap";
+import { images, isClientImage, toneClass, type ImageKey, type ToneMode } from "@/lib/images";
 import { PlaceholderTag } from "@/components/motion/MaskImage";
 
-type Item = { key: ImageKey; tag: string; span?: string };
+type Item = { key: ImageKey; tag: string; span?: string; tone?: ToneMode };
 
 /**
  * Mosaic gallery with optional filter (Framer layout animations) and a
@@ -44,6 +44,12 @@ export function MosaicGallery({
             { scaleY: 1 },
             { scaleY: 0, duration: 1, ease: "expo.inOut", delay: (i % 3) * 0.08, scrollTrigger: { trigger: el, start: "top 90%", once: true } },
           );
+        });
+      });
+      // touch: the tile in the reading zone gets the hover treatment (zoom + category)
+      mm.add(`${MOTION_OK} and (hover: none)`, () => {
+        gsap.utils.toArray<HTMLElement>(".mg-item").forEach((el) => {
+          ScrollTrigger.create({ trigger: el, start: "top 72%", end: "bottom 28%", toggleClass: { targets: el, className: "is-in" } });
         });
       });
       return () => mm.revert();
@@ -88,13 +94,13 @@ export function MosaicGallery({
                     alt={images[it.key].alt}
                     fill
                     sizes="(min-width: 768px) 25vw, 50vw"
-                    className="object-cover grayscale transition-transform duration-[1.4s] ease-[var(--ease-silk)] group-hover:scale-110"
+                    className={`mg-img object-cover ${toneClass(images[it.key], it.tone ?? "reveal")} transition-transform duration-[1.4s] ease-[var(--ease-silk)] group-hover:scale-110`}
                   />
                   <span className="absolute inset-0 bg-black/0 transition-colors duration-700 group-hover:bg-black/30" />
-                  <span className="label absolute right-3 top-3 text-[0.6rem] text-white opacity-0 transition-opacity duration-500 group-hover:opacity-100">{it.tag}</span>
+                  <span className="mg-tag label absolute right-3 top-3 text-[0.6rem] text-white opacity-0 transition-opacity duration-500 group-hover:opacity-100">{it.tag}</span>
                 </button>
                 <span className="mg-shutter pointer-events-none absolute inset-0 origin-top bg-black motion-reduce:hidden" style={{ transform: "scaleY(0)" }} />
-                {i === 0 && <PlaceholderTag />}
+                {!isClientImage(images[it.key]) && shown.findIndex((x) => !isClientImage(images[x.key])) === i && <PlaceholderTag />}
               </motion.li>
             ))}
           </AnimatePresence>
@@ -122,8 +128,8 @@ export function MosaicGallery({
               exit={{ clipPath: "inset(10% 10% 10% 10%)", opacity: 0 }}
               transition={{ duration: 0.8, ease: [0.87, 0, 0.13, 1] }}
             >
-              <Image src={images[items[open].key].src} alt={images[items[open].key].alt} fill sizes="90vw" className="object-contain grayscale" />
-              <PlaceholderTag />
+              <Image src={images[items[open].key].src} alt={images[items[open].key].alt} fill sizes="90vw" className={`object-contain ${toneClass(images[items[open].key], "natural")}`} />
+              {!isClientImage(images[items[open].key]) && <PlaceholderTag />}
             </motion.div>
             <button type="button" autoFocus className="label absolute right-6 top-6 text-white" onClick={() => setOpen(null)}>
               Schließen ✕

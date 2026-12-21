@@ -26,6 +26,15 @@ export function Manifesto() {
           .fromTo(cards[1], { rotate: 3, yPercent: 0 }, { rotate: 7, xPercent: 14, yPercent: -8 }, 0)
           .fromTo(cards[2], { rotate: 0, scale: 0.9 }, { rotate: -1, scale: 1.04, yPercent: 10 }, 0);
       });
+      // phones / tablets: no sticky column — the stack fans out while it crosses the screen
+      mm.add(`${MOTION_OK} and (max-width: 899px)`, () => {
+        const cards = gsap.utils.toArray<HTMLElement>(".mf-card");
+        const stack = cards[0].parentElement;
+        const tl = gsap.timeline({ scrollTrigger: { trigger: stack, start: "top 90%", end: "bottom 15%", scrub: 0.8 } });
+        tl.fromTo(cards[0], { rotate: -2, xPercent: 0 }, { rotate: -7, xPercent: -10, yPercent: 3, ease: "none" }, 0)
+          .fromTo(cards[1], { rotate: 3, xPercent: 0 }, { rotate: 6, xPercent: 9, yPercent: -4, ease: "none" }, 0)
+          .fromTo(cards[2], { scale: 0.92 }, { scale: 1.02, yPercent: 4, ease: "none" }, 0);
+      });
       return () => mm.revert();
     },
     { scope: root },

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useRef } from "react";
 import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap";
-import type { SiteImage } from "@/lib/images";
+import { isClientImage, toneClass, type SiteImage, type ToneMode } from "@/lib/images";
 import { site } from "@/lib/site";
 
 type Reveal = "curtain" | "curve" | "slices" | "iris" | "none";
@@ -23,6 +23,7 @@ export function MaskImage({
   tag = true,
   cursor,
   imgClassName = "",
+  tone = "mono",
 }: {
   image: SiteImage;
   reveal?: Reveal;
@@ -34,6 +35,8 @@ export function MaskImage({
   tag?: boolean;
   cursor?: string;
   imgClassName?: string;
+  /** colour treatment; colour files only — genuine b/w photos always stay monochrome */
+  tone?: ToneMode;
 }) {
   const root = useRef<HTMLDivElement>(null);
 
@@ -80,7 +83,7 @@ export function MaskImage({
             fill
             sizes={sizes}
             priority={priority}
-            className={`object-cover grayscale ${imgClassName}`}
+            className={`object-cover ${toneClass(image, tone)} ${imgClassName}`}
           />
         </div>
       </div>
@@ -91,7 +94,7 @@ export function MaskImage({
           ))}
         </div>
       )}
-      {tag && site.previewMode && <PlaceholderTag />}
+      {tag && site.previewMode && !isClientImage(image) && <PlaceholderTag />}
     </div>
   );
 }

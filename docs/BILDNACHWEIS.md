@@ -49,3 +49,49 @@ Der Hero wechselt alle 7 Sekunden zwischen Damen- und Herren-Szenen. Hintergrund
 
 Auswahlkriterien: Schwarzweiß-Studioaufnahmen vor schwarzem Hintergrund mit seitlichem, dramatischem Licht, damit Damen- und Herren-Szenen gleiche Bildqualität und Lichtführung haben. Damen: Bewegung und Fall des Haares. Herren: präzise Kontur und Fade.
 Vor dem Launch durch eigene Salonfotografie in gleicher Lichtstimmung ersetzen.
+
+## Natürliche Farben (Phase 2.2)
+
+Ziel: ca. 60 % Schwarzweiß, ca. 40 % natürliche Farben. Heros, Markensektionen und ausgewählte Editorial-Porträts bleiben monochrom.
+
+**Wichtig:** Die ursprünglichen Bilddateien waren in der Datei selbst schwarzweiß gespeichert. Ein Abgleich mit den Unsplash-Originalen hat ergeben, dass 28 von 31 Originalen echte Schwarzweißfotografien sind. Diese wurden **nicht** künstlich eingefärbt.
+
+**Farbe wiederhergestellt** (Original ist farbig, identischer Bildausschnitt geprüft, Datei aus dem Original neu erzeugt):
+`salon-stuhl.webp`, `herren-hero.webp` (warm getöntes Porträt), `salon-raum.webp` (dezente Farbe).
+
+**Neu hinzugefügt** (Unsplash-Lizenz, nur Nicht-Premium-Fotos; einheitlich dezent graduiert: Sättigung −16 %, leichter Kontrast):
+
+| Datei | Motiv | Fotograf/in | Quelle |
+|---|---|---|---|
+| `public/images/farbe-balayage.webp` | Zwei Frauen mit welligem Haar in Blond- und Brauntönen, von hinten | Yovanka Loria Salon | https://unsplash.com/photos/RpFQdgJ9gQw |
+| `public/images/farbe-verlauf.webp` | Friseurin prüft den Farbverlauf in langem, welligem Haar | Yovanka Loria Salon | https://unsplash.com/photos/e900d39_6No |
+| `public/images/farbe-straehnen.webp` | Strähnen in Folie während einer Farbbehandlung | Lera Kogan | https://unsplash.com/photos/B1B-53ZBgng |
+| `public/images/farbe-glanz.webp` | Glattes, glänzendes Haar in warmem Kupferton | Lu | https://unsplash.com/photos/TcWwRcf92GY |
+| `public/images/damen-verlauf.webp` | Porträt einer Frau mit langem, hell verlaufendem Haar | Rafaella Mendes Diniz | https://unsplash.com/photos/et_78QkMMQs |
+| `public/images/pflege-locken.webp` | Frau mit dunklen Locken im Profil | ALMA | https://unsplash.com/photos/lxsduAdWXy4 |
+| `public/images/pflege-locken-2.webp` | Dunkle Locken fallen ins Gesicht | Juli Kosolapova | https://unsplash.com/photos/ZYjgFrgHYkg |
+| `public/images/pflege-waschen.webp` | Haarwäsche am Waschbecken im Salon | juan saav | https://unsplash.com/photos/dBWlSGZsVyw |
+| `public/images/styling-locken.webp` | Friseurin formt Locken mit dem Lockenstab | Giorgio Trovato | https://unsplash.com/photos/wSpkThmoZQc |
+| `public/images/styling-steckfrisur.webp` | Steckfrisur mit Blütenschmuck wird gesteckt | Alexander Mass | https://unsplash.com/photos/N-B81aqO7ms |
+| `public/images/styling-foehnen.webp` | Föhnen mit Rundbürste im Salon | Adam Winger | https://unsplash.com/photos/FkAZqQJTbXM |
+| `public/images/salon-spiegel.webp` | Salonstühle vor runden Spiegeln an dunkler Wand | Greg Trowman | https://unsplash.com/photos/jsuWg7IXx1k |
+| `public/images/herren-schnitt.webp` | Herrenhaarschnitt mit Effilierschere und Kamm | Gulom Nazarov | https://unsplash.com/photos/DrG4V5skbMY |
+| `public/images/herren-fade.webp` | Präziser Übergang beim Herrenhaarschnitt | Michael DeMoya | https://unsplash.com/photos/Q82AM6BWBPM |
+| `public/images/herren-schere.webp` | Schnitt mit Schere über dem Kamm | Nate Johnston | https://unsplash.com/photos/tgPrIYnW3g4 |
+
+Darstellung im Code: `tone: "color"` in `src/lib/images.ts`; `toneClass()` steuert, ob ein Farbfoto monochrom, in Farbe oder mit Übergang von Schwarzweiß zu Farbe beim Hereinscrollen (`tone-reveal`) gezeigt wird.
+Auch diese Fotos sind Platzhalter und zeigen keine Arbeiten des Salons.
+
+## Echte Salonfotos (Phase 2.3) — keine Stock-Fotos
+
+Vom Salon geliefert (`client-assets/`, 18.12.2026). Vollständiges Inventar, Zuordnung und offene Freigaben: **[FOTO-INVENTAR.md](FOTO-INVENTAR.md)**.
+
+| Website-Datei | Inhalt | Verwaltung |
+|---|---|---|
+| `public/images/salon/inhaberin-1.webp`, `inhaberin-2.webp` | Inhaberinnen | geschütztes Design-Bild (`images.ts`) |
+| `public/images/salon/salon-*.webp` (aussen, empfang, plaetze, plaetze-2, wartebereich) | Salon | geschütztes Design-Bild (`images.ts`) |
+| `public/images/salon/arbeit-*.webp` (9 Dateien) | Arbeiten des Salons | Leistungsfoto (`data/service-media.ts`, künftig im Dashboard) |
+
+Kennzeichnung im Code: `source: "client"` (echt) vs. `source: "stock"` / Unsplash-Credit (Platzhalter).
+Das Etikett „Platzhalterbild“ erscheint nur noch auf Stock-Fotos.
+Stock-Fotos bleiben dort, wo sie Teil der freigegebenen Bildkomposition sind (Hero, Markensektionen, Kapitel-Collagen) – sie werden nie als Arbeit des Salons bezeichnet.

@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { mainNav, legalNav, type NavItem } from "@/lib/site";
 import { useLenis } from "./SmoothScroll";
 import { ScrollTrigger } from "@/lib/gsap";
@@ -29,6 +29,14 @@ export function PageTransition({ children }: { children: ReactNode }) {
   const [phase, setPhase] = useState<Phase>("idle");
   const [target, setTarget] = useState<string>("");
   const pending = useRef<string | null>(null);
+  // navigation must never depend on an animation event alone: whichever comes
+  // first — the curtain reporting "complete" or this fallback — pushes the route once
+  const pushed = useRef(false);
+  const go = useCallback(() => {
+    if (pushed.current || !pending.current) return;
+    pushed.current = true;
+    router.push(pending.current, { scroll: false });
+  }, [router]);
 
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
@@ -44,12 +52,14 @@ export function PageTransition({ children }: { children: ReactNode }) {
       e.preventDefault();
       e.stopPropagation();
       pending.current = url.pathname + url.search + url.hash;
+      pushed.current = false;
       setTarget(labels.get(normalise(url.pathname)) ?? "");
       setPhase("cover");
+      window.setTimeout(go, 1200);
     };
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);
-  }, []);
+  }, [go]);
 
   // When the new route has rendered, lift the curtain.
   useEffect(() => {
@@ -81,7 +91,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
             }
             transition={{ duration: phase === "cover" ? 0.75 : 0.9, ease: [0.87, 0, 0.13, 1] }}
             onAnimationComplete={() => {
-              if (phase === "cover" && pending.current) router.push(pending.current, { scroll: false });
+              if (phase === "cover") go();
               else if (phase === "reveal") setPhase("idle");
             }}
           >

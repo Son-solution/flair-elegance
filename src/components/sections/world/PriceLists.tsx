@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { gsap, useGSAP, DESKTOP, MOTION_OK } from "@/lib/gsap";
-import { images, type ImageKey } from "@/lib/images";
+import { gsap, ScrollTrigger, useGSAP, DESKTOP, MOTION_OK } from "@/lib/gsap";
+import { images, toneClass, type ImageKey } from "@/lib/images";
 
 export type PriceGroupView = {
   slug: string;
@@ -12,9 +12,9 @@ export type PriceGroupView = {
 };
 
 const groupImage: Record<string, ImageKey> = {
-  damen: "damen-portrait-2",
-  herren: "herren-portrait-1",
-  farbe: "salon-schnitt-2",
+  damen: "m-foehnfrisur",
+  herren: "m-herren-locken",
+  farbe: "m-balayage-blond",
   beauty: "damen-detail",
   kinder: "salon-stuhl",
 };
@@ -63,6 +63,12 @@ export function DamenPriceList({ groups }: { groups: PriceGroupView[] }) {
         window.addEventListener("pointermove", move);
         return () => window.removeEventListener("pointermove", move);
       });
+      // touch: each group opens its photograph beside the heading when it scrolls in
+      mm.add(`${MOTION_OK} and (hover: none)`, () => {
+        gsap.utils.toArray<HTMLElement>(".pl-group").forEach((g) => {
+          ScrollTrigger.create({ trigger: g, start: "top 78%", once: true, onEnter: () => g.classList.add("is-in") });
+        });
+      });
       return () => mm.revert();
     },
     { scope: root },
@@ -73,9 +79,15 @@ export function DamenPriceList({ groups }: { groups: PriceGroupView[] }) {
       <div className="container-x mx-auto max-w-6xl">
         {groups.map((g) => (
           <section key={g.slug} id={g.slug} className="pl-group mb-24 scroll-mt-28 md:mb-36" onPointerEnter={() => setHover(g.slug)} onPointerLeave={() => setHover(null)}>
-            <div className="mb-8 flex items-end justify-between gap-6">
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
               <h2 className="font-display display-l italic text-white">{g.name}</h2>
-              <span className="label text-grey-300">{g.items.length} {g.items.length === 1 ? "Leistung" : "Leistungen"}</span>
+              <div className="flex items-end gap-4">
+                <span className="label text-grey-300">{g.items.length} {g.items.length === 1 ? "Leistung" : "Leistungen"}</span>
+                {/* touch alternative to the floating preview */}
+                <span aria-hidden className="pl-thumb relative block h-[4.5rem] w-14 shrink-0 overflow-hidden lg:hidden">
+                  <Image src={images[groupImage[g.slug] ?? "salon-raum"].src} alt="" fill sizes="56px" className={`object-cover ${toneClass(images[groupImage[g.slug] ?? "salon-raum"], "natural")}`} />
+                </span>
+              </div>
             </div>
             <ul>
               {g.items.map((it) => (
@@ -105,7 +117,7 @@ export function DamenPriceList({ groups }: { groups: PriceGroupView[] }) {
       >
         {groups.map((g) => (
           <div key={g.slug} className="absolute inset-0 transition-[clip-path,transform] duration-1000 ease-[var(--ease-silk)]" style={{ clipPath: hover === g.slug ? "ellipse(120% 120% at 50% 100%)" : "ellipse(0% 0% at 50% 100%)" }}>
-            <Image src={images[groupImage[g.slug] ?? "salon-raum"].src} alt="" fill sizes="230px" className="object-cover grayscale" />
+            <Image src={images[groupImage[g.slug] ?? "salon-raum"].src} alt="" fill sizes="230px" className={`object-cover ${toneClass(images[groupImage[g.slug] ?? "salon-raum"], "natural")}`} />
           </div>
         ))}
       </div>

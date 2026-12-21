@@ -4,7 +4,7 @@ import { bookingServices } from "@/lib/views";
 import { site } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
 
-export const metadata = pageMeta("Online-Terminbuchung", "Termin bei Hair Salon – Flair and Elegance in Wiesbaden-Schierstein buchen.", "/termin-buchen");
+export const metadata = pageMeta("Termin buchen", "Termin beim Friseur in Wiesbaden-Schierstein: telefonisch unter 0611 25402 – die Online-Terminbuchung für Damen und Herren folgt in Kürze.", "/termin-buchen");
 
 export default async function Page() {
   return (

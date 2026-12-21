@@ -12,7 +12,7 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta(
   "Herrenfriseur in Wiesbaden-Schierstein",
-  "Herren bei Flair and Elegance: präzise Haarschnitte, Farbe und Pflege in Wiesbaden-Schierstein. Waschen, Schneiden, Föhnen ab 28 €.",
+  "Herrenfriseur in Wiesbaden-Schierstein: präzise Haarschnitte mit persönlicher Beratung – Waschen, Schneiden, Föhnen ab 28 €, dazu Farbe, Pflege und Augenbrauen.",
   "/herren",
 );
 
@@ -37,11 +37,11 @@ export default function HerrenPage() {
               Ein guter Schnitt sagt alles – ohne ein Wort.
             </KineticText>
             <p className="mt-10 max-w-lg leading-relaxed text-grey-300">
-              Beratung, Präzision und ein Ergebnis, das auch nach Wochen noch sitzt. Im Salon in der Heinrich-Zille-Straße 25 – mitten in Schierstein.
+              Persönliche Beratung, präzises Handwerk und eine Form, die zu Ihnen passt – klassisch elegant oder modern gestylt. Im Salon in der Heinrich-Zille-Straße 25, mitten in Schierstein.
             </p>
           </div>
           <div className="col-span-12 md:col-span-3 md:col-start-10">
-            <MaskImage image={images["herren-werkzeug"]} reveal="slices" className="aspect-[3/4]" sizes="25vw" />
+            <MaskImage image={images["herren-schnitt"]} tone="reveal" reveal="slices" className="float-slow aspect-[3/4] [animation-duration:14s]" sizes="25vw" />
           </div>
         </div>
       </section>
@@ -60,18 +60,18 @@ export default function HerrenPage() {
       <WorldIndex
         audience="herren"
         links={[
-          { href: "/herren/leistungen", label: "Leistungen", text: "Haarschnitt, Farbe, Pflege und Details.", image: "herren-portrait-2" },
+          { href: "/herren/leistungen", label: "Leistungen", text: "Haarschnitt, Farbe, Pflege und Details – kompakt erklärt.", image: "herren-portrait-2" },
           { href: "/herren/preise", label: "Preise", text: "Die aktuelle Preisliste im Überblick.", image: "herren-portrait-3" },
           { href: "/herren/galerie", label: "Galerie", text: "Linien, Licht und Charakter.", image: "herren-profil" },
           { href: "/herren/faq", label: "FAQ", text: "Kurz und klar beantwortet.", image: "herren-portrait-1" },
-          { href: "/herren/termin-buchen", label: "Termin buchen", text: "Direkt zum nächsten freien Termin.", image: "salon-stuhl" },
+          { href: "/herren/termin-buchen", label: "Termin buchen", text: "Wunschleistung wählen – oder einfach anrufen: 0611 25402.", image: "salon-stuhl" },
         ]}
       />
 
       <MosaicGallery
         items={[
           { key: "herren-portrait-4", tag: "Herren", span: "md:col-span-2 md:row-span-2" },
-          { key: "herren-profil-2", tag: "Herren" },
+          { key: "herren-fade", tag: "Herren" },
           { key: "herren-charakter", tag: "Herren" },
           { key: "herren-auge", tag: "Detail", span: "md:col-span-2" },
         ]}

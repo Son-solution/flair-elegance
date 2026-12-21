@@ -11,6 +11,8 @@ import { Intro, introBootScript } from "@/components/motion/Intro";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PreviewBadge } from "@/components/layout/PreviewBadge";
+import { ToneReveal } from "@/components/motion/ToneReveal";
+import { MotionGovernor } from "@/components/motion/MotionGovernor";
 
 const bodoni = localFont({
   src: [
@@ -20,6 +22,9 @@ const bodoni = localFont({
   variable: "--font-bodoni",
   display: "swap",
   preload: true,
+  // serif fallback with size-adjusted metrics: no reflow when Bodoni swaps in on a cold load
+  adjustFontFallback: "Times New Roman",
+  fallback: ["Didot", "Georgia", "Times New Roman", "serif"],
 });
 
 const jost = localFont({
@@ -29,23 +34,28 @@ const jost = localFont({
   ],
   variable: "--font-jost",
   display: "swap",
+  preload: true,
+  adjustFontFallback: "Arial",
+  fallback: ["Helvetica Neue", "Arial", "sans-serif"],
 });
 
 const gochi = localFont({
   src: "../fonts/gochi-hand-latin-400-normal.woff2",
   variable: "--font-gochi",
   display: "swap",
-  preload: false,
+  // used in the home hero above the fold — preload to avoid a late swap
+  preload: true,
+  adjustFontFallback: "Arial",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Friseur in Wiesbaden-Schierstein · Hair Salon – Flair and Elegance",
+    default: "Friseur in Wiesbaden-Schierstein · Damen & Herren · Flair and Elegance",
     template: "%s · Flair and Elegance Wiesbaden",
   },
   description:
-    "Hair Salon – Flair and Elegance in Wiesbaden-Schierstein: Damen- und Herrenfriseur für Schnitt, Farbe, Balayage, Styling und Beauty. Heinrich-Zille-Straße 25 · 0611 25402.",
+    "Ihr Friseursalon in Wiesbaden-Schierstein: Damen- und Herrenfriseur für Schnitt, Farbe, Balayage, Styling und Pflege – mit ehrlicher Beratung. Heinrich-Zille-Straße 25 · 0611 25402.",
   applicationName: site.name,
   formatDetection: { telephone: false },
   icons: { icon: "/favicon.svg" },
@@ -75,6 +85,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <Cursor />
           <Grain />
           <PreviewBadge />
+          <ToneReveal />
+          <MotionGovernor />
         </SmoothScroll>
       </body>
     </html>

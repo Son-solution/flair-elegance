@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { images } from "@/lib/images";
 import { PlaceholderTag } from "@/components/motion/MaskImage";
 
@@ -17,6 +17,25 @@ type Side = "damen" | "herren" | null;
  */
 export function SplitScreen() {
   const [active, setActive] = useState<Side>(null);
+  const damenRef = useRef<HTMLDivElement>(null);
+  const herrenRef = useRef<HTMLDivElement>(null);
+
+  // Touch devices have no hover: the half that crosses the middle of the screen
+  // becomes the active world (same expansion, focus and light as on hover).
+  useEffect(() => {
+    if (!window.matchMedia("(hover: none)").matches) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) setActive(e.target === damenRef.current ? "damen" : "herren");
+        }
+      },
+      { rootMargin: "-46% 0px -46% 0px" },
+    );
+    if (damenRef.current) io.observe(damenRef.current);
+    if (herrenRef.current) io.observe(herrenRef.current);
+    return () => io.disconnect();
+  }, []);
   const grow = (s: Exclude<Side, null>) => (active === null ? 1 : active === s ? 2.3 : 0.7);
 
   return (
@@ -27,11 +46,12 @@ export function SplitScreen() {
         animate={{ flexGrow: grow("damen") }}
         style={{ flexBasis: 0 }}
         transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+        ref={damenRef}
         onPointerEnter={() => setActive("damen")}
         data-cursor="Damen"
         data-cursor-variant="damen"
       >
-        <Link href="/damen" className="group absolute inset-0 block" onFocus={() => setActive("damen")} aria-label="Zur Damen-Welt">
+        <Link href="/damen" className="group absolute inset-0 block" data-active={active === "damen"} onFocus={() => setActive("damen")} aria-label="Zur Damen-Welt">
           <motion.div
             className="absolute inset-0"
             animate={{ scale: active === "damen" ? 1.04 : 1.12, filter: active === "herren" ? "blur(6px) brightness(0.35)" : "blur(0px) brightness(0.75)" }}
@@ -44,7 +64,7 @@ export function SplitScreen() {
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30" />
           <div className="absolute inset-x-0 bottom-0 p-[var(--gutter)]">
             <p className="label mb-5 text-silver md:mb-7 xl:mb-9">Weich · fließend · elegant</p>
-            <p className="font-display display-xl italic text-white transition-[letter-spacing] duration-1000 group-hover:tracking-[0.02em]">Damen</p>
+            <p className="font-display display-xl italic text-white transition-[letter-spacing] duration-1000 group-hover:tracking-[0.02em] group-data-[active=true]:tracking-[0.02em]">Damen</p>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-silver-light/90 opacity-80 transition-opacity duration-700 md:opacity-0 md:group-hover:opacity-100">
               Schnitt, Farbe, Balayage, Styling und Beauty – Leistungen und Preise entdecken.
             </p>
@@ -66,11 +86,12 @@ export function SplitScreen() {
         animate={{ flexGrow: grow("herren") }}
         style={{ flexBasis: 0 }}
         transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+        ref={herrenRef}
         onPointerEnter={() => setActive("herren")}
         data-cursor="Herren"
         data-cursor-variant="herren"
       >
-        <Link href="/herren" className="group absolute inset-0 block" onFocus={() => setActive("herren")} aria-label="Zur Herren-Welt">
+        <Link href="/herren" className="group absolute inset-0 block" data-active={active === "herren"} onFocus={() => setActive("herren")} aria-label="Zur Herren-Welt">
           <motion.div
             className="absolute inset-0"
             animate={{ scale: active === "herren" ? 1.02 : 1.1, filter: active === "damen" ? "brightness(0.3) contrast(1.2)" : "brightness(0.7) contrast(1.15)" }}
@@ -82,7 +103,7 @@ export function SplitScreen() {
           </motion.div>
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/30" />
           {/* razor scan line */}
-          <span aria-hidden className="absolute inset-x-0 top-0 h-px bg-white/60 opacity-0 transition-opacity duration-300 group-hover:opacity-100" style={{ animation: "razor-scan 3.2s linear infinite" }} />
+          <span aria-hidden className="absolute inset-x-0 top-0 h-px bg-white/60 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-data-[active=true]:opacity-100" style={{ animation: "razor-scan 3.2s linear infinite" }} />
           <div className="absolute inset-x-0 bottom-0 p-[var(--gutter)] md:text-right">
             <p className="label mb-5 text-silver md:mb-7 xl:mb-9">Präzise · klar · souverän</p>
             <p className="voice-herren display-xl text-white">Herren</p>

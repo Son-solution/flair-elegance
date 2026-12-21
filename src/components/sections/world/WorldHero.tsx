@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useId, useRef } from "react";
-import { gsap, SplitText, useGSAP, MOTION_OK } from "@/lib/gsap";
+import { gsap, SplitText, useGSAP, MOTION_OK, ScrollTrigger } from "@/lib/gsap";
 import type { SiteImage } from "@/lib/images";
 import { onIntroDone } from "@/components/motion/Intro";
 import { AmbientLight } from "@/components/motion/Ambient";
@@ -57,7 +57,26 @@ export function WorldHero({
           const disp = root.current!.querySelector("feDisplacementMap");
           if (turb && disp) {
             gsap.fromTo(disp, { attr: { scale: 60 } }, { attr: { scale: 14 }, duration: 3, ease: "power2.out" });
-            gsap.to(turb, { attr: { baseFrequency: "0.006 0.012" }, duration: 9, ease: "sine.inOut", yoyo: true, repeat: -1 });
+            // Breathing: an SVG turbulence filter is recomputed on the main thread whenever
+            // it changes, so the attribute is written at ~20 fps (imperceptible over a 9 s
+            // cycle) and only while the hero is on screen.
+            const f = { x: 0.004, y: 0.009 };
+            let last = 0;
+            const breath = gsap.to(f, {
+              x: 0.006,
+              y: 0.012,
+              duration: 9,
+              ease: "sine.inOut",
+              yoyo: true,
+              repeat: -1,
+              onUpdate: () => {
+                const now = performance.now();
+                if (now - last < 50) return;
+                last = now;
+                turb.setAttribute("baseFrequency", `${f.x.toFixed(5)} ${f.y.toFixed(5)}`);
+              },
+            });
+            ScrollTrigger.create({ trigger: root.current, start: "top bottom", end: "bottom top", onToggle: (self) => (self.isActive ? breath.play() : breath.pause()) });
           }
         } else {
           split = SplitText.create(title, { type: "lines", mask: "lines" });
@@ -99,11 +118,9 @@ export function WorldHero({
       data-cursor-variant={audience}
     >
       <div className="wh-par absolute inset-0">
-        <div
-          className="wh-img absolute inset-0"
-          style={damen ? { filter: `url(#liquid-${fid})` } : undefined}
-        >
+        <div className="wh-img absolute inset-0">
           <div className={`drift absolute inset-0 ${damen ? "" : "[animation-duration:44s]"}`}>
+            <div className="absolute inset-0" style={damen ? { filter: `url(#liquid-${fid})` } : undefined}>
             <Image
               src={image.src}
               alt={image.alt}
@@ -113,6 +130,7 @@ export function WorldHero({
               className={`object-cover grayscale ${damen ? "brightness-[0.68]" : "brightness-[0.55] contrast-[1.2]"}`}
               style={{ objectPosition: "50% 30%" }}
             />
+            </div>
           </div>
         </div>
       </div>

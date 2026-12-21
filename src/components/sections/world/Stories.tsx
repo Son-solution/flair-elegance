@@ -1,9 +1,24 @@
 import Link from "next/link";
 import { images } from "@/lib/images";
-import { formatPrice, getAllServices } from "@/lib/repository";
+import { formatPrice, getAllServices, getServiceGallery, getServiceMainImage } from "@/lib/repository";
+import { ServiceGallery } from "./ServiceGallery";
+import type { Audience, ServiceMedia } from "@/lib/types";
+import type { SiteImage } from "@/lib/images";
 import type { ServiceStory } from "@/lib/content/worlds";
 import { MaskImage } from "@/components/motion/MaskImage";
 import { KineticText, Parallax, Stagger } from "@/components/motion/Kinetic";
+
+/** Real photographs of every service in a story, in service order (no duplicates). */
+async function storyGallery(ids: string[], audience: Audience): Promise<ServiceMedia[]> {
+  const seen = new Set<string>();
+  return (await Promise.all(ids.map((id) => getServiceGallery(id, audience)))).flat().filter((m) => !seen.has(m.id) && seen.add(m.id));
+}
+
+/** Essay image: the main photograph of the essay's own (first) service if one exists, else the design image. */
+async function storyImage(story: ServiceStory, audience: Audience): Promise<SiteImage> {
+  const main = await getServiceMainImage(story.serviceIds[0], audience);
+  return main ? images[main.id as keyof typeof images] : images[story.image];
+}
 
 async function priceLines(ids: string[]) {
   const all = await getAllServices();
@@ -30,6 +45,8 @@ const hyphenate = (t: string) => t.replace(/[A-Za-zÄÖÜäöüß]+/g, (w) => br
  */
 export async function DamenStories({ stories }: { stories: ServiceStory[] }) {
   const lines = await Promise.all(stories.map((s) => priceLines(s.serviceIds)));
+  const galleries = await Promise.all(stories.map((s) => storyGallery(s.serviceIds, "damen")));
+  const pictures = await Promise.all(stories.map((s) => storyImage(s, "damen")));
   return (
     <div className="bg-black section-y" data-cursor-variant="damen">
       {stories.map((story, i) => {
@@ -43,7 +60,8 @@ export async function DamenStories({ stories }: { stories: ServiceStory[] }) {
             </Parallax>
             <div className={`relative z-10 ${flip ? "md:order-2 md:col-span-5 md:col-start-8" : "md:col-span-6"} ${i % 3 === 2 ? "md:mt-24" : ""}`}>
               <MaskImage
-                image={images[story.image]}
+                image={pictures[i]}
+                tone="reveal"
                 reveal="curve"
                 className={i % 3 === 1 ? "aspect-[4/5]" : "aspect-[3/4]"}
                 sizes="(min-width: 900px) 45vw, 100vw"
@@ -63,9 +81,10 @@ export async function DamenStories({ stories }: { stories: ServiceStory[] }) {
                   </li>
                 ))}
               </Stagger>
-              <Link href="/damen/termin-buchen" className="hit label mt-8 inline-flex items-center gap-3 text-white">
+              <Link href={`/damen/termin-buchen?leistung=${story.serviceIds[0]}`} className="hit label mt-8 inline-flex items-center gap-3 text-white">
                 <span className="h-px w-10 bg-white" /> Termin anfragen
               </Link>
+              <ServiceGallery media={galleries[i]} title={story.title} />
             </div>
           </article>
         );
@@ -81,6 +100,8 @@ export async function DamenStories({ stories }: { stories: ServiceStory[] }) {
  */
 export async function HerrenStories({ stories }: { stories: ServiceStory[] }) {
   const lines = await Promise.all(stories.map((s) => priceLines(s.serviceIds)));
+  const galleries = await Promise.all(stories.map((s) => storyGallery(s.serviceIds, "herren")));
+  const pictures = await Promise.all(stories.map((s) => storyImage(s, "herren")));
   return (
     <div className="bg-charcoal-900 section-y" data-cursor-variant="herren">
       <div className="container-x">
@@ -91,7 +112,7 @@ export async function HerrenStories({ stories }: { stories: ServiceStory[] }) {
               <span className="label text-grey-300">{story.kicker}</span>
             </div>
             <div className="col-span-12 md:col-span-4">
-              <MaskImage image={images[story.image]} reveal="slices" className="aspect-[4/5]" sizes="(min-width: 900px) 30vw, 100vw" parallax={8} />
+              <MaskImage image={pictures[i]} tone="reveal" reveal="slices" className="aspect-[4/5]" sizes="(min-width: 900px) 30vw, 100vw" parallax={8} />
             </div>
             <div className="col-span-12 flex flex-col md:col-span-5 md:col-start-8">
               <KineticText as="h2" mode="razor" className="voice-herren display-l text-white">
@@ -106,9 +127,10 @@ export async function HerrenStories({ stories }: { stories: ServiceStory[] }) {
                   </div>
                 ))}
               </dl>
-              <Link href="/herren/termin-buchen" className="label mt-8 inline-flex w-fit items-center gap-3 border border-white/30 px-5 py-3 text-white transition-colors hover:bg-white hover:text-black">
+              <Link href={`/herren/termin-buchen?leistung=${story.serviceIds[0]}`} className="label mt-8 inline-flex w-fit items-center gap-3 border border-white/30 px-5 py-3 text-white transition-colors hover:bg-white hover:text-black">
                 Termin anfragen →
               </Link>
+              <ServiceGallery media={galleries[i]} title={story.title} tone="herren" />
             </div>
           </article>
         ))}
