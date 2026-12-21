@@ -85,6 +85,7 @@ export function BeforeAfterSlider({ pair, priority = false, sizes = "(min-width:
   );
 
   return (
+    <figure className="w-full">
     <div
       ref={root}
       className="ba group relative isolate aspect-[4/5] w-full touch-pan-y select-none overflow-hidden bg-charcoal-900"
@@ -101,8 +102,6 @@ export function BeforeAfterSlider({ pair, priority = false, sizes = "(min-width:
         <Image src={pair.before.src} alt={pair.before.alt} fill sizes={sizes} priority={priority} className="object-cover" draggable={false} />
       </div>
 
-      <span className="label pointer-events-none absolute left-4 top-4 z-10 bg-black/55 px-3 py-1.5 text-[0.62rem] text-white backdrop-blur-sm">Vorher</span>
-      <span className="label pointer-events-none absolute right-4 top-4 z-10 bg-black/55 px-3 py-1.5 text-[0.62rem] text-white backdrop-blur-sm">Nachher</span>
 
       {/* divider + handle */}
       <div className="pointer-events-none absolute inset-y-0 z-10 w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-silver-light to-transparent" style={{ left: "var(--ba-pos)" }} />
@@ -124,5 +123,12 @@ export function BeforeAfterSlider({ pair, priority = false, sizes = "(min-width:
         </svg>
       </div>
     </div>
+      {/* labels below the frame — no text on the photographs */}
+      <figcaption className="label mt-4 flex items-center justify-between text-[0.66rem] text-grey-300" aria-hidden>
+        <span>← Vorher</span>
+        <span className="h-px flex-1 mx-4 bg-white/15" />
+        <span>Nachher →</span>
+      </figcaption>
+    </figure>
   );
 }

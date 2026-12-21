@@ -51,12 +51,12 @@ export const beforeAfterPairs: BeforeAfterPair[] = [
   {
     id: "ba-straehnen-lob",
     serviceId: "f-straehnen",
-    before: { src: `${R}vorher-13.webp`, width: 1225, height: 1408, alt: "Vorher: schulterlange, ungleichmäßig braune Haare, von hinten" },
+    before: { src: `${S}vorher-straehnen-lob.webp`, width: 1225, height: 1408, alt: "Vorher: schulterlange, ungleichmäßig braune Haare, von hinten" },
     after: { src: `${S}arbeit-straehnen-lob.webp`, width: 1254, height: 1408, alt: "Nachher: gerader Schnitt mit hellen Strähnen, von hinten" },
-    status: "pending",
+    status: "verified",
     sortOrder: 1,
     active: true,
-    note: "Gleiches türkisfarbenes Oberteil, gleicher Spiegel und gleiche Länge – sehr wahrscheinlich dieselbe Kundin. Bitte bestätigen.",
+    note: "Auf Wunsch des Auftraggebers veröffentlicht (2026-12-21). Gleiches türkisfarbenes Oberteil, gleicher Spiegel, gleiche Länge – visuell dieselbe Kundin. Endgültige Bestätigung + Einverständnis der Kundin durch die Inhaberinnen noch ausstehend.",
   },
   {
     id: "ba-foehnfrisur",
