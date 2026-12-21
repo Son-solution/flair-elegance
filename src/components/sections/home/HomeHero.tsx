@@ -29,10 +29,10 @@ interface Scene {
 }
 
 const scenes: Scene[] = [
-  { world: "Damen", bg: "damen-wind", pos: "60% 30%", tone: "brightness-[0.62] contrast-[1.15]", frame: "damen-portrait-1" },
-  { world: "Herren", bg: "herren-portrait-4", pos: "50% 22%", tone: "brightness-[0.72] contrast-[1.12]", shift: true, frame: "herren-profil" },
-  { world: "Damen", bg: "damen-wind", pos: "60% 30%", tone: "brightness-[0.62] contrast-[1.15]", frame: "damen-portrait-3" },
-  { world: "Herren", bg: "herren-portrait-5", pos: "50% 26%", tone: "brightness-[0.5] contrast-[1.2]", shift: true, frame: "herren-portrait-1" },
+  { world: "Damen", bg: "styling-foehnen", pos: "50% 40%", tone: "brightness-[0.55] contrast-[1.12]", frame: "m-balayage-blond" },
+  { world: "Herren", bg: "herren-fade", pos: "62% 35%", tone: "brightness-[0.6] contrast-[1.12]", frame: "m-herren-locken" },
+  { world: "Damen", bg: "salon-plaetze", pos: "50% 55%", tone: "brightness-[0.5] contrast-[1.1]", frame: "m-foehnfrisur" },
+  { world: "Herren", bg: "herren-werkzeug", pos: "50% 50%", tone: "brightness-[0.75] contrast-[1.12]", frame: "herren-schere" },
 ];
 // unique background photos (a scene reuses a mounted layer → no reload, no blank frame)
 const backgrounds = [...new Set(scenes.map((s) => s.bg))];
@@ -248,7 +248,7 @@ export function HomeHero() {
               <Image src={images[s.frame].src} alt="" fill loading="eager" fetchPriority="low" sizes="240px" className="object-cover grayscale" />
             </div>
           ))}
-          <PlaceholderTag />
+          {images[current.frame].placeholder && <PlaceholderTag />}
         </div>
         <div className="mt-3 flex justify-between label text-[0.62rem] text-grey-300">
           <span className="tabular">

@@ -58,7 +58,7 @@ export function SplitScreen() {
             transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="drift absolute inset-0">
-              <Image src={images["damen-hero"].src} alt="" fill sizes="(min-width: 768px) 70vw, 100vw" className="object-cover object-[50%_25%] grayscale" />
+              <Image src={images["styling-locken"].src} alt="" fill sizes="(min-width: 768px) 70vw, 100vw" className="object-cover object-[55%_40%] grayscale" />
             </div>
           </motion.div>
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30" />
@@ -98,7 +98,7 @@ export function SplitScreen() {
             transition={{ duration: 0.8, ease: [0.87, 0, 0.13, 1] }}
           >
             <div className="drift absolute inset-0 [animation-direction:reverse]">
-              <Image src={images["herren-hero"].src} alt="" fill sizes="(min-width: 768px) 70vw, 100vw" className="object-cover object-[50%_20%] grayscale" />
+              <Image src={images["herren-schere"].src} alt="" fill sizes="(min-width: 768px) 70vw, 100vw" className="object-cover object-[50%_35%] grayscale" />
             </div>
           </motion.div>
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/30" />
