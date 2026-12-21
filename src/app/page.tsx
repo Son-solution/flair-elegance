@@ -22,7 +22,7 @@ const indexMeta: Record<string, { href: string; image: ImageKey; note: string }>
   damen: { href: "/damen/preise", image: "m-foehnfrisur", note: "Waschen, Schneiden, Föhnen, Neuschnitt" },
   herren: { href: "/herren/preise", image: "m-herren-locken", note: "Waschen, Schneiden, Föhnen" },
   farbe: { href: "/damen/preise#farbe", image: "m-balayage-blond", note: "Ansatz, Komplettfarbe, Strähnen, Balayage, Glossing" },
-  beauty: { href: "/damen/preise#beauty", image: "damen-detail", note: "Steckfrisur, Make-up, Augenbrauen, Wimpern" },
+  beauty: { href: "/damen/preise#beauty", image: "styling-steckfrisur", note: "Steckfrisur, Make-up, Augenbrauen, Wimpern" },
   kinder: { href: "/damen/preise#kinder", image: "salon-stuhl", note: "Haarschnitt für Kinder" },
 };
 
@@ -67,7 +67,7 @@ export default async function Home() {
           { key: "m-balayage-brunette", caption: "Damen" },
           { key: "m-herren-locken", caption: "Herren" },
           { key: "salon-plaetze", caption: "Salon" },
-          { key: "pflege-locken-2", caption: "Locken" },
+          { key: "farbe-straehnen", caption: "Strähnen" },
           { key: "herren-werkzeug", caption: "Handwerk" },
           { key: "m-kupfer", caption: "Farbe" },
           { key: "pflege-waschen", caption: "Pflege" },

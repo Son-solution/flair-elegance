@@ -24,7 +24,7 @@ export default function HerrenPage() {
         eyebrow="Herren · Flair and Elegance"
         title="Präzise. Klar. Souverän."
         intro="Klare Linien, saubere Übergänge und eine Form, die zu Ihnen passt."
-        image={images["herren-hero"]}
+        image={images["herren-fade"]}
       />
       <SubNav audience="herren" />
 
@@ -60,20 +60,20 @@ export default function HerrenPage() {
       <WorldIndex
         audience="herren"
         links={[
-          { href: "/herren/leistungen", label: "Leistungen", text: "Haarschnitt, Farbe, Pflege und Details – kompakt erklärt.", image: "herren-portrait-2" },
-          { href: "/herren/preise", label: "Preise", text: "Die aktuelle Preisliste im Überblick.", image: "herren-portrait-3" },
-          { href: "/herren/galerie", label: "Galerie", text: "Linien, Licht und Charakter.", image: "herren-profil" },
-          { href: "/herren/faq", label: "FAQ", text: "Kurz und klar beantwortet.", image: "herren-portrait-1" },
+          { href: "/herren/leistungen", label: "Leistungen", text: "Haarschnitt, Farbe, Pflege und Details – kompakt erklärt.", image: "herren-schere" },
+          { href: "/herren/preise", label: "Preise", text: "Die aktuelle Preisliste im Überblick.", image: "salon-spiegel" },
+          { href: "/herren/galerie", label: "Galerie", text: "Linien, Licht und Charakter.", image: "herren-werkzeug" },
+          { href: "/herren/faq", label: "FAQ", text: "Kurz und klar beantwortet.", image: "salon-plaetze-2" },
           { href: "/herren/termin-buchen", label: "Termin buchen", text: "Wunschleistung wählen – oder einfach anrufen: 0611 25402.", image: "salon-stuhl" },
         ]}
       />
 
       <MosaicGallery
         items={[
-          { key: "herren-portrait-4", tag: "Herren", span: "md:col-span-2 md:row-span-2" },
-          { key: "herren-fade", tag: "Herren" },
-          { key: "herren-charakter", tag: "Herren" },
-          { key: "herren-auge", tag: "Detail", span: "md:col-span-2" },
+          { key: "pflege-waschen", tag: "Pflege", span: "md:col-span-2 md:row-span-2" },
+          { key: "m-herren-locken", tag: "Aus dem Salon" },
+          { key: "salon-stuhl", tag: "Salon" },
+          { key: "salon-raum", tag: "Salon", span: "md:col-span-2" },
         ]}
       />
 

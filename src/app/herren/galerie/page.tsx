@@ -10,20 +10,20 @@ export const metadata = pageMeta("Herren – Galerie", "Klare Schnitte, saubere 
 export default function Page() {
   return (
     <div data-cursor-variant="herren">
-      <WorldHero audience="herren" compact index="03" eyebrow="Herren · Galerie" title="Galerie" intro="Vorschau mit lizenzierten Platzhalterbildern – die echten Arbeiten des Salons folgen." image={images["herren-profil"]} />
+      <WorldHero audience="herren" compact index="03" eyebrow="Herren · Galerie" title="Galerie" intro="Vorschau mit lizenzierten Platzhalterbildern – die echten Arbeiten des Salons folgen." image={images["herren-werkzeug"]} />
       <SubNav audience="herren" />
       <MosaicGallery
         items={[
           { key: "m-herren-locken", tag: "Aus dem Salon", span: "md:col-span-2 md:row-span-2" },
-          { key: "herren-portrait-4", tag: "Porträt" },
-          { key: "herren-portrait-2", tag: "Kurz" },
-          { key: "herren-profil-2", tag: "Profil" },
-          { key: "herren-portrait-1", tag: "Porträt" },
+          { key: "pflege-waschen", tag: "Pflege" },
+          { key: "salon-spiegel", tag: "Salon" },
+          { key: "salon-plaetze", tag: "Unser Salon" },
+          { key: "salon-stuhl", tag: "Platz" },
           { key: "herren-schnitt", tag: "Handwerk", span: "md:row-span-2" },
-          { key: "herren-portrait-5", tag: "Klassisch", span: "md:col-span-2" },
-          { key: "herren-charakter", tag: "Charakter" },
+          { key: "salon-raum", tag: "Salon", span: "md:col-span-2" },
+          { key: "salon-waschplatz", tag: "Waschplatz" },
           { key: "herren-schere", tag: "Schnitt" },
-          { key: "herren-auge", tag: "Detail", span: "md:col-span-2" },
+          { key: "salon-plaetze-2", tag: "Unser Salon", span: "md:col-span-2" },
           { key: "herren-fade", tag: "Übergang" },
         ]}
       />

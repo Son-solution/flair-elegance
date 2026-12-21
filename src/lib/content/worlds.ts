@@ -19,7 +19,7 @@ export const damenStories: ServiceStory[] = [
     kicker: "Die Basis jeder Frisur",
     text: "Ein guter Schnitt beginnt mit dem Gespräch: Wir schauen auf Ihre Haarstruktur, Ihren Alltag und Ihren Wunsch – und schneiden so, dass die Form auch zu Hause funktioniert. Ob Waschen, Schneiden und Föhnen, ein Schnitt zum natürlichen Trocknen oder ein Neuschnitt bei langem Haar ab Schulter.",
     serviceIds: ["d-wsf", "d-wst", "d-neu"],
-    image: "damen-portrait-1",
+    image: "salon-schnitt",
   },
   {
     slug: "farbe",
@@ -51,7 +51,7 @@ export const damenStories: ServiceStory[] = [
     kicker: "Struktur und Substanz",
     text: "Eine Kur versorgt das Haar mit Feuchtigkeit und macht es geschmeidig – für sich oder als Ergänzung zu Schnitt und Farbe. Die Dauerwelle schenkt Volumen und Bewegung und wird auf Ihre Haarstruktur abgestimmt.",
     serviceIds: ["f-kur", "f-dauerwelle"],
-    image: "pflege-locken",
+    image: "pflege-waschen",
   },
   {
     slug: "beauty",
@@ -59,7 +59,7 @@ export const damenStories: ServiceStory[] = [
     kicker: "Der Rahmen des Gesichts",
     text: "Augenbrauen formen und färben, Wimpern färben, Augenbrauen und Oberlippe: feine Details, die das Gesicht rahmen und ihm Ausdruck verleihen.",
     serviceIds: ["b-brauen", "b-braunfarbe", "b-wimpern", "b-brauen-lippe"],
-    image: "damen-detail",
+    image: "styling-steckfrisur",
   },
 ];
 
@@ -78,7 +78,7 @@ export const herrenStories: ServiceStory[] = [
     kicker: "Dezent oder deutlich",
     text: "Ansatz, Komplettfarbe, Strähnen oder ein Glossing für Ton und Glanz: Die Farbleistungen unserer Preisliste stehen Herren genauso offen – dezent oder deutlich, ganz wie Sie es möchten.",
     serviceIds: ["f-ansatz", "f-komplett", "f-straehnen", "f-glossing"],
-    image: "herren-profil-2",
+    image: "herren-schere",
   },
   {
     slug: "pflege",
@@ -86,7 +86,7 @@ export const herrenStories: ServiceStory[] = [
     kicker: "Kur · Dauerwelle",
     text: "Eine Kur für geschmeidiges, gepflegtes Haar – oder eine Dauerwelle für mehr Struktur und Volumen.",
     serviceIds: ["f-kur", "f-dauerwelle"],
-    image: "herren-portrait-5",
+    image: "pflege-waschen",
   },
   {
     slug: "details",
@@ -94,7 +94,7 @@ export const herrenStories: ServiceStory[] = [
     kicker: "Die Details",
     text: "Augenbrauen formen und färben, Wimpern färben – für einen klaren, gepflegten Ausdruck.",
     serviceIds: ["b-brauen", "b-braunfarbe", "b-wimpern"],
-    image: "herren-auge",
+    image: "herren-werkzeug",
   },
   {
     slug: "kinder",

@@ -15,7 +15,7 @@ const groupImage: Record<string, ImageKey> = {
   damen: "m-foehnfrisur",
   herren: "m-herren-locken",
   farbe: "m-balayage-blond",
-  beauty: "damen-detail",
+  beauty: "styling-steckfrisur",
   kinder: "salon-stuhl",
 };
 

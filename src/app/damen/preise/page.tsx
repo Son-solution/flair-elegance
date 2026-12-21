@@ -16,7 +16,7 @@ export default async function Page() {
   const groups = await priceGroups("damen");
   return (
     <div data-cursor-variant="damen">
-      <WorldHero audience="damen" compact index="02" eyebrow="Damen · Preise" title="Preisliste" intro="Alle Preise sind Ab-Preise. Der Endpreis richtet sich nach Haarlänge und Aufwand." image={images["damen-portrait-6"]} />
+      <WorldHero audience="damen" compact index="02" eyebrow="Damen · Preise" title="Preisliste" intro="Alle Preise sind Ab-Preise. Der Endpreis richtet sich nach Haarlänge und Aufwand." image={images["farbe-straehnen"]} />
       <SubNav audience="damen" />
       <DamenPriceList groups={groups} />
       <BookingCta href="/damen/termin-buchen" title="Termin buchen" eyebrow="Bereit für Veränderung?" tone="damen" />

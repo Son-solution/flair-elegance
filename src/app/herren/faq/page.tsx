@@ -13,7 +13,7 @@ export default function Page() {
   return (
     <div data-cursor-variant="herren">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(ld)} />
-      <WorldHero audience="herren" compact index="04" eyebrow="Herren · FAQ" title="FAQ" intro="Kurz. Klar. Beantwortet." image={images["herren-portrait-5"]} />
+      <WorldHero audience="herren" compact index="04" eyebrow="Herren · FAQ" title="FAQ" intro="Kurz. Klar. Beantwortet." image={images["salon-spiegel"]} />
       <SubNav audience="herren" />
       <HerrenFaq items={herrenFaq} />
       <BookingCta href="/herren/termin-buchen" title="Termin" eyebrow="Noch Fragen? 0611 25402" tone="herren" />

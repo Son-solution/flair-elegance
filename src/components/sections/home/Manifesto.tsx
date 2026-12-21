@@ -46,7 +46,7 @@ export function Manifesto() {
         <div className="md:col-span-5 md:h-[200vh]">
           <div className="md:sticky md:top-0 md:flex md:h-screen md:items-center">
             <div className="relative mx-auto aspect-[3/4] w-[70%] md:w-[78%]">
-              {(["salon-schnitt", "damen-portrait-2", "salon-foehn"] as const).map((k, i) => (
+              {(["salon-schnitt", "farbe-verlauf", "salon-foehn"] as const).map((k, i) => (
                 <div
                   key={k}
                   className="mf-card absolute inset-0 overflow-hidden border border-white/10 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.9)]"

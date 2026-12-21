@@ -8,7 +8,7 @@ import { images, type ImageKey } from "@/lib/images";
 const values: { word: string; line: string; image: ImageKey }[] = [
   { word: "Willkommen", line: "Ein Ort, an dem sich jeder willkommen fühlt.", image: "salon-licht" },
   { word: "Gesehen", line: "Ehrliche Beratung, die zuhört, bevor sie schneidet.", image: "salon-styling" },
-  { word: "Schön", line: "Schönheit von innen – unterstrichen von außen.", image: "damen-portrait-2" },
+  { word: "Schön", line: "Schönheit von innen – unterstrichen von außen.", image: "salon-foehn" },
 ];
 
 /**

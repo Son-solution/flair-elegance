@@ -16,7 +16,7 @@ export const metadata = pageMeta(
 export default function Page() {
   return (
     <div data-cursor-variant="damen">
-      <WorldHero audience="damen" compact index="01" eyebrow="Damen · Leistungen" title="Was wir gestalten" intro="Sechs Kapitel – vom Schnitt bis zum Detail. Und am Ende ein kleiner Wegweiser, welche Behandlung zu Ihrem Haar passt." image={images["damen-portrait-2"]} />
+      <WorldHero audience="damen" compact index="01" eyebrow="Damen · Leistungen" title="Was wir gestalten" intro="Sechs Kapitel – vom Schnitt bis zum Detail. Und am Ende ein kleiner Wegweiser, welche Behandlung zu Ihrem Haar passt." image={images["salon-foehn"]} />
       <SubNav audience="damen" />
       <DamenStories stories={damenStories} />
       <DamenGuide />

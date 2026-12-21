@@ -13,11 +13,11 @@ import { OpenStatus } from "./OpenStatus";
 
 const previews: Record<string, ImageKey> = {
   "/": "salon-raum",
-  "/damen": "damen-wind",
-  "/herren": "herren-profil",
+  "/damen": "salon-styling",
+  "/herren": "herren-fade",
   "/ueber-uns": "salon-licht",
-  "/unsere-arbeiten": "damen-locken",
-  "/bewertungen": "damen-portrait-4",
+  "/unsere-arbeiten": "m-balayage-blond",
+  "/bewertungen": "salon-empfang",
   "/termin-buchen": "salon-stuhl",
   "/kontakt": "salon-waschplatz",
 };

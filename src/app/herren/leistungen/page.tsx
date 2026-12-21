@@ -11,7 +11,7 @@ export const metadata = pageMeta("Herren – Leistungen", "Herrenhaarschnitt, Fa
 export default function Page() {
   return (
     <div data-cursor-variant="herren">
-      <WorldHero audience="herren" compact index="01" eyebrow="Herren · Leistungen" title="Leistungen" intro="Fünf Module. Eine Haltung." image={images["herren-portrait-1"]} />
+      <WorldHero audience="herren" compact index="01" eyebrow="Herren · Leistungen" title="Leistungen" intro="Fünf Module. Eine Haltung." image={images["herren-schere"]} />
       <SubNav audience="herren" />
       <HerrenStories stories={herrenStories} />
       <BookingCta href="/herren/termin-buchen" title="Termin" eyebrow="Bereit?" tone="herren" />
